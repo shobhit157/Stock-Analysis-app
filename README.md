@@ -16,7 +16,6 @@ A full-stack stock analytics application that allows users to explore companies 
 - Databricks dashboard integration
 - Deployed on Render
 
----
 
 ## Tech Stack
 
@@ -38,7 +37,6 @@ A full-stack stock analytics application that allows users to explore companies 
 ### Deployment
 - Render
 
----
 
 ## How to Use the App
 - Open the frontend link
@@ -46,12 +44,14 @@ A full-stack stock analytics application that allows users to explore companies 
 - Select a company
 - Dashboard updates automatically with analytics
 
+---
+
 # 🧪 Try APIs using Postman & Swagger
 
 ## 🚀 Using Swagger (Recommended)
 
 👉 Open Swagger UI:  
-https://stock-intelligence-app.onrender.com/swagger-ui/index.html
+[![API Docs](https://img.shields.io/badge/API_Docs-Swagger_UI-informational?style=for-the-badge&logo=swagger)](https://stock-intelligence-app.onrender.com/swagger-ui/index.html)
 
 ### Steps:
 
@@ -65,8 +65,6 @@ https://stock-intelligence-app.onrender.com/swagger-ui/index.html
 
 💡 **Tip:** Swagger is the easiest way to understand all available APIs and their request/response structure.
 
----
-
 ## 📬 Using Postman
 
 ### Steps:
@@ -79,7 +77,22 @@ https://stock-intelligence-app.onrender.com/swagger-ui/index.html
 6. Click **Send**  
 7. View JSON response  
 
----
+## 🧩 How to Use Endpoints
+
+Step 1: Call GET /api/companies to fetch the list of available companies.
+
+Step 2: From the response, pick a valid company symbol (e.g., AAPL, TSLA).
+
+Step 3: Use that symbol in the summary endpoint:
+
+GET /api/summary/{symbol}
+
+Example:(just for understanding)
+GET "https://stock-app.com/api/summary/AAPL"
+
+Note:
+- Always use a valid symbol from /api/companies
+- Invalid symbols may return an error or empty response
 
 ## Live Demo
 

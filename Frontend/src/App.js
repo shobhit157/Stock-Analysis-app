@@ -1,8 +1,8 @@
 import { useState } from "react";
-import axios from "axios";
+// import axios from "axios";
 import Sidebar from "./components/Sidebar";
 import DashboardPanel from "./components/DashboardPanel";
-
+import API from "./API/api";
 
 
 function App() {
@@ -17,11 +17,11 @@ function App() {
   setSelectedCompany(company);
 
   try {
-   const res = await fetch(
-      `http://localhost:8080/api/databricks/viewer-token?symbol=${company}`
-    );
+   const res = await API.get("/api/databricks/viewer-token", {
+      params: { symbol: company },
+    });
 
-    const data = await res.json();
+    const data = await res.data;
 
     const token1 = data.token;
     console.log("Token:", token1);
@@ -39,7 +39,7 @@ function App() {
 
     try {
       setLoadingCompanies(true);
-      const res = await axios.get("http://localhost:8080/api/companies");
+      const res = await API.get("/api/companies");
       setCompanies(res.data);
       setCompaniesLoaded(true);
     } catch (error) {
